@@ -1,0 +1,18 @@
+services:
+  web:
+    build: ./challenge/web
+    container_name: secret-campus-notes-web
+    restart: unless-stopped
+    init: true
+    ports:
+      - "3000:80"
+
+  bot:
+    build: ./challenge/bot
+    container_name: secret-campus-notes-bot
+    restart: unless-stopped
+    init: true
+    ports:
+      - "1337:80"
+    environment:
+      - FLAG=FORESTY{fake_flag_for_testing}
